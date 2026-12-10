@@ -1,8 +1,0 @@
-#,Strategy,Action,Evidence from the analysis,Target group,Priority
-1,Score-driven retention campaign,Score all customers monthly with the ANN and contact the High-risk tier (top 20%) first.,Top 20% by ANN risk holds 47% of churners (2.4x lift).,All High-risk customers,High
-2,First-year onboarding & loyalty program,"Welcome calls, set-up support and a 6- and 12-month check-in with a loyalty reward for new customers.",Churn is 53% in months 0–6 vs 10% after 4 years; tenure is a top ANN driver.,Customers with tenure ≤ 12 months,High
-3,Value review for high-spend customers,"Proactive plan right-sizing, bundle discounts or price-lock offers before the bill becomes a reason to leave.",Churn is 35% for charges > $75 vs 9% for ≤ $25; charges are a top ANN driver.,'New high-spend' segment and charges > $75,High
-4,Senior-citizen care package,"Dedicated support line, simplified plans and assisted set-up for senior customers.",Seniors churn at 42% vs 24% for non-seniors.,Senior citizens,Medium
-5,Household & family bundles,"Family plans, extra-line discounts and shared data to deepen ties for single-person households.",Customers without dependents churn at 31% vs 15% with dependents.,Customers without dependents,Medium
-6,Do not rely on contract upgrades alone,"Treat contract-migration offers as secondary; focus budget on tenure, price and customer-profile drivers.",Contract type changes churn by only 2.0% points in this dataset.,Retention budget planning,Medium
-7,"Measure, monitor and retrain","Run offers as A/B tests against a control group, track saved customers, and retrain the ANN each quarter.",Validates that model-targeted offers actually reduce churn and keeps the model current.,Analytics team,Medium
