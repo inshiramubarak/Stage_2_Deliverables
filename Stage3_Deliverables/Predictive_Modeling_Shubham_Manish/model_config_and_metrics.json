@@ -1,0 +1,135 @@
+{
+  "model_file": "churn_ann_model.keras",
+  "input_features": [
+    "gender_Female",
+    "gender_Male",
+    "Dependents_No",
+    "Dependents_Yes",
+    "PhoneService_No",
+    "PhoneService_Yes",
+    "MultipleLines_No",
+    "MultipleLines_Yes",
+    "InternetService_DSL",
+    "InternetService_Fiber optic",
+    "Contract_Month-to-month",
+    "Contract_One year",
+    "Contract_Two year",
+    "tenure",
+    "MonthlyCharges",
+    "SeniorCitizen"
+  ],
+  "categorical_features": [
+    "gender",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "Contract"
+  ],
+  "numerical_features": [
+    "tenure",
+    "MonthlyCharges"
+  ],
+  "binary_features": [
+    "SeniorCitizen"
+  ],
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "decision_threshold": 0.4693644046783447,
+  "risk_tier_cutoffs": {
+    "High": 0.706788957118988,
+    "Medium": 0.3889003396034241
+  },
+  "training": {
+    "architecture": "D: 64-32-16",
+    "hidden_units": [
+      64,
+      32,
+      16
+    ],
+    "dropout": 0.4,
+    "l2_regularisation": 0.0001,
+    "hidden_activation": "ReLU (He-normal initialisation)",
+    "output_activation": "Sigmoid",
+    "loss": "Binary cross-entropy",
+    "optimiser": "Adam (learning rate 0.001, halved on plateau, minimum 1e-5)",
+    "batch_size": 64,
+    "max_epochs": 200,
+    "early_stopping": "Monitor validation ROC-AUC, patience 15, restore best weights",
+    "class_weight": {
+      "0": 0.6806937731020757,
+      "1": 1.8835562549173879
+    },
+    "total_parameters": 4161
+  },
+  "best_epoch": 30,
+  "cross_validation": [
+    {
+      "Architecture": "A: 16",
+      "Mean_ROC_AUC": 0.8216,
+      "Std_ROC_AUC": 0.0157,
+      "Mean_best_epoch": 31.0,
+      "Parameters": 353
+    },
+    {
+      "Architecture": "B: 32-16",
+      "Mean_ROC_AUC": 0.8205,
+      "Std_ROC_AUC": 0.0125,
+      "Mean_best_epoch": 32.4,
+      "Parameters": 1281
+    },
+    {
+      "Architecture": "C: 64-32",
+      "Mean_ROC_AUC": 0.8211,
+      "Std_ROC_AUC": 0.0143,
+      "Mean_best_epoch": 13.0,
+      "Parameters": 3585
+    },
+    {
+      "Architecture": "D: 64-32-16",
+      "Mean_ROC_AUC": 0.8218,
+      "Std_ROC_AUC": 0.0146,
+      "Mean_best_epoch": 39.4,
+      "Parameters": 4161
+    }
+  ],
+  "test_metrics": {
+    "Accuracy": 0.7126,
+    "Balanced accuracy": 0.7292,
+    "Precision": 0.4743,
+    "Recall": 0.7647,
+    "F1": 0.5855,
+    "ROC-AUC": 0.8082,
+    "PR-AUC": 0.604,
+    "Threshold": 0.4694
+  },
+  "test_metrics_95ci": {
+    "ROC-AUC": {
+      "Test estimate": 0.8082,
+      "95% CI lower": 0.7825,
+      "95% CI upper": 0.8331
+    },
+    "F1": {
+      "Test estimate": 0.5855,
+      "95% CI lower": 0.5493,
+      "95% CI upper": 0.6206
+    },
+    "Recall": {
+      "Test estimate": 0.7647,
+      "95% CI lower": 0.7225,
+      "95% CI upper": 0.8079
+    },
+    "Precision": {
+      "Test estimate": 0.4743,
+      "95% CI lower": 0.4348,
+      "95% CI upper": 0.5117
+    },
+    "Accuracy": {
+      "Test estimate": 0.7126,
+      "95% CI lower": 0.6891,
+      "95% CI upper": 0.7353
+    }
+  }
+}

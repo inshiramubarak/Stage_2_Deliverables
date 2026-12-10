@@ -1,0 +1,10 @@
+Limitation / challenge,Impact,Proposed solution / mitigation
+Limited features (only 9 attributes),"ROC-AUC tops out around 0.81; the logistic baseline is almost as good, so an ANN cannot find much extra non-linear signal.","Add usage, billing history, complaints, support tickets, payment method and total charges."
+Class imbalance (≈27% churn),A naive model predicts 'no churn' and still scores 73% accuracy.,"Used class weights, F1-tuned threshold and ROC-AUC/PR-AUC/recall instead of accuracy alone."
+No customer ID and 302 duplicate-looking rows,"Identical profiles could fall in both training and test sets, slightly flattering scores.",Request a customer ID from the data owner and de-duplicate before the next training run.
+Inconsistent records (PhoneService = No with MultipleLines = Yes),Conflicting values add noise to the phone-service features.,Validate source-system rules; treat MultipleLines as 'No phone service' when PhoneService = No.
+Probabilities not calibrated,"Class weights inflate predicted probabilities, so a score of 0.6 is not a 60% churn chance.","Use risk tiers / ranking, or calibrate with Platt scaling or isotonic regression before using raw probabilities."
+Explainability of a neural network,ANN weights are not directly interpretable for business users.,Used permutation importance and what-if analysis; SHAP values could be added for customer-level explanations.
+Weak cluster structure (silhouette ≈ 0.15),"Segments overlap, so segment boundaries are approximate.","Use segments for messaging only, combine with ANN risk scores, and revisit with richer behavioural features."
+Snapshot data with no time dimension,Cannot tell when a customer churned or test the model on a later period.,Collect dated snapshots and validate on an out-of-time sample; monitor drift monthly.
+Small hyperparameter search,Only four architectures were compared because of time and compute limits.,"Extend with KerasTuner / Bayesian search over layers, units, dropout and learning rate."
